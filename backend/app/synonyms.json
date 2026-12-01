@@ -1,0 +1,365 @@
+{
+  "person.full_name": [
+    "full name",
+    "applicant name",
+    "name of applicant",
+    "name",
+    "candidate name",
+    "account holder name",
+    "customer name",
+    "subscriber name",
+    "employee name",
+    "beneficiary name",
+    "নাম",
+    "पूरा नाम",
+    "आवेदक का नाम",
+    "नाम",
+    "আবেদনকারীর নাম",
+    "সম্পূর্ণ নাম"
+  ],
+  "person.first_name": [
+    "first name",
+    "given name",
+    "forename",
+    "पहला नाम",
+    "प्रथम नाम",
+    "প্রথম নাম"
+  ],
+  "person.middle_name": [
+    "middle name",
+    "मध्य नाम",
+    "মধ্য নাম"
+  ],
+  "person.last_name": [
+    "last name",
+    "surname",
+    "family name",
+    "उपनाम",
+    "अंतिम नाम",
+    "পদবি",
+    "শেষ নাম"
+  ],
+  "person.father_name": [
+    "father's name",
+    "fathers name",
+    "father name",
+    "s/o",
+    "d/o",
+    "son of",
+    "daughter of",
+    "name of father",
+    "पिता का नाम",
+    "পিতার নাম",
+    "বাবার নাম"
+  ],
+  "person.mother_name": [
+    "mother's name",
+    "mothers name",
+    "mother name",
+    "name of mother",
+    "माता का नाम",
+    "माँ का नाम",
+    "মাতার নাম",
+    "মায়ের নাম"
+  ],
+  "person.spouse_name": [
+    "spouse name",
+    "spouse's name",
+    "husband name",
+    "wife name",
+    "w/o",
+    "पति का नाम",
+    "पत्नी का नाम",
+    "पति/पत्नी का नाम",
+    "স্বামীর নাম",
+    "স্ত্রীর নাম",
+    "স্বামী/স্ত্রীর নাম"
+  ],
+  "person.dob": [
+    "date of birth",
+    "dob",
+    "d.o.b",
+    "birth date",
+    "born on",
+    "जन्म तिथि",
+    "जन्म तारीख",
+    "জন্ম তারিখ",
+    "জন্মদিন"
+  ],
+  "person.age": [
+    "age",
+    "age in years",
+    "आयु",
+    "उम्र",
+    "বয়স"
+  ],
+  "person.gender": [
+    "gender",
+    "sex",
+    "male/female",
+    "लिंग",
+    "লিঙ্গ"
+  ],
+  "person.marital_status": [
+    "marital status",
+    "married/unmarried",
+    "वैवाहिक स्थिति",
+    "বৈবাহিক অবস্থা"
+  ],
+  "person.nationality": [
+    "nationality",
+    "citizenship",
+    "राष्ट्रीयता",
+    "नागरिकता",
+    "জাতীয়তা",
+    "নাগরিকত্ব"
+  ],
+  "person.occupation": [
+    "occupation",
+    "profession",
+    "employment",
+    "designation",
+    "व्यवसाय",
+    "पेशा",
+    "পেশা",
+    "কর্মসংস্থান"
+  ],
+  "contact.mobile": [
+    "mobile",
+    "mobile no",
+    "mobile number",
+    "phone",
+    "phone number",
+    "contact number",
+    "telephone",
+    "cell",
+    "मोबाइल नंबर",
+    "मोबाइल नं",
+    "फोन नंबर",
+    "संपर्क नंबर",
+    "মোবাইল নম্বর",
+    "ফোন নম্বর",
+    "যোগাযোগের নম্বর"
+  ],
+  "contact.email": [
+    "email",
+    "e-mail",
+    "email id",
+    "email address",
+    "mail id",
+    "ईमेल",
+    "ई-मेल",
+    "ईमेल पता",
+    "ইমেইল",
+    "ই-মেইল",
+    "ইমেইল ঠিকানা"
+  ],
+  "address.line1": [
+    "address",
+    "address line 1",
+    "street address",
+    "house no",
+    "flat no",
+    "residential address",
+    "permanent address",
+    "correspondence address",
+    "present address",
+    "पता",
+    "पता पंक्ति 1",
+    "आवासीय पता",
+    "स्थायी पता",
+    "ঠিকানা",
+    "ঠিকানা লাইন ১",
+    "বসবাসের ঠিকানা",
+    "স্থায়ী ঠিকানা"
+  ],
+  "address.line2": [
+    "address line 2",
+    "locality",
+    "landmark",
+    "area",
+    "village",
+    "post office",
+    "पता पंक्ति 2",
+    "मोहल्ला",
+    "गाँव",
+    "ঠিকানা লাইন ২",
+    "এলাকা",
+    "গ্রাম"
+  ],
+  "address.city": [
+    "city",
+    "town",
+    "village/town/city",
+    "शहर",
+    "नगर",
+    "শহর",
+    "নগর"
+  ],
+  "address.district": [
+    "district",
+    "dist",
+    "जिला",
+    "জেলা"
+  ],
+  "address.state": [
+    "state",
+    "province",
+    "state/ut",
+    "राज्य",
+    "प्रदेश",
+    "রাজ্য"
+  ],
+  "address.pincode": [
+    "pincode",
+    "pin code",
+    "pin",
+    "postal code",
+    "zip",
+    "zip code",
+    "पिन कोड",
+    "पिन",
+    "डाक कोड",
+    "পিন কোড",
+    "পিন"
+  ],
+  "address.country": [
+    "country",
+    "देश",
+    "দেশ"
+  ],
+  "id.pan": [
+    "pan",
+    "pan no",
+    "pan number",
+    "permanent account number",
+    "पैन",
+    "पैन नंबर",
+    "पैन संख्या",
+    "প্যান",
+    "প্যান নম্বর"
+  ],
+  "id.aadhaar": [
+    "aadhaar",
+    "aadhar",
+    "aadhaar no",
+    "aadhaar number",
+    "uid",
+    "uidai",
+    "आधार",
+    "आधार नंबर",
+    "आधार संख्या",
+    "আধার",
+    "আধার নম্বর"
+  ],
+  "id.passport": [
+    "passport",
+    "passport no",
+    "passport number",
+    "पासपोर्ट नंबर",
+    "पासपोर्ट संख्या",
+    "পাসপোর্ট নম্বর"
+  ],
+  "id.voter": [
+    "voter id",
+    "epic",
+    "epic no",
+    "voter card",
+    "मतदाता पहचान पत्र",
+    "वोटर आईडी",
+    "ভোটার আইডি",
+    "ভোটার কার্ড"
+  ],
+  "id.driving_license": [
+    "driving license",
+    "driving licence",
+    "dl no",
+    "dl number",
+    "ड्राइविंग लाइसेंस",
+    "ড্রাইভিং লাইসেন্স"
+  ],
+  "bank.account_no": [
+    "account no",
+    "account number",
+    "bank account",
+    "a/c no",
+    "ac no",
+    "खाता संख्या",
+    "बैंक खाता नंबर",
+    "ব্যাংক অ্যাকাউন্ট নম্বর",
+    "অ্যাকাউন্ট নম্বর"
+  ],
+  "bank.ifsc": [
+    "ifsc",
+    "ifsc code",
+    "आईएफएससी",
+    "आईएफएससी कोड",
+    "আইএফএসসি",
+    "আইএফএসসি কোড"
+  ],
+  "bank.name": [
+    "bank name",
+    "name of bank",
+    "बैंक का नाम",
+    "ব্যাংকের নাম"
+  ],
+  "bank.branch": [
+    "branch",
+    "branch name",
+    "bank branch",
+    "शाखा",
+    "शाखा का नाम",
+    "শাখা",
+    "শাখার নাম"
+  ],
+  "org.name": [
+    "organization",
+    "organisation",
+    "company",
+    "company name",
+    "employer",
+    "firm name",
+    "business name",
+    "संस्था का नाम",
+    "कंपनी का नाम",
+    "সংস্থার নাম",
+    "কোম্পানির নাম"
+  ],
+  "org.gst": [
+    "gst",
+    "gstin",
+    "gst no",
+    "gst number",
+    "जीएसटी",
+    "जीएसटी नंबर",
+    "জিএসটি",
+    "জিএসটি নম্বর"
+  ],
+  "doc.date_today": [
+    "date",
+    "application date",
+    "submission date",
+    "today's date",
+    "दिनांक",
+    "तारीख",
+    "তারিখ",
+    "আবেদনের তারিখ"
+  ],
+  "doc.signature": [
+    "signature",
+    "sign",
+    "signature of applicant",
+    "applicant signature",
+    "हस्ताक्षर",
+    "आवेदक के हस्ताक्षर",
+    "স্বাক্ষর",
+    "আবেদনকারীর স্বাক্ষর"
+  ],
+  "doc.place": [
+    "place",
+    "location",
+    "स्थान",
+    "জায়গা",
+    "স্থান"
+  ]
+}
