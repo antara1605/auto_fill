@@ -53,22 +53,22 @@ export const Step1Sources: React.FC<Props> = ({
           role="button"
           tabIndex={0}
           aria-label="Drop source files or click to browse"
-          onClick={() => inputRef.current?.click()}
+          onClick={() => !uploading && inputRef.current?.click()}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
+            if (!uploading && (e.key === "Enter" || e.key === " ")) {
               e.preventDefault();
               inputRef.current?.click();
             }
           }}
           onDragOver={(e) => {
             e.preventDefault();
-            setDragging(true);
+            if (!uploading) setDragging(true);
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={(e) => {
             e.preventDefault();
             setDragging(false);
-            handleFiles(e.dataTransfer.files);
+            if (!uploading) handleFiles(e.dataTransfer.files);
           }}
           className={`mt-5 border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
             dragging
@@ -168,6 +168,17 @@ export const Step1Sources: React.FC<Props> = ({
                 </div>
               )}
             </div>
+            {sources.some((s) => s.status === "error" && s.error) && (
+              <div className="space-y-1 pt-1">
+                {sources
+                  .filter((s) => s.status === "error" && s.error)
+                  .map((s) => (
+                    <p key={s.filename} className="text-xs text-red-700">
+                      {s.filename}: {s.error}
+                    </p>
+                  ))}
+              </div>
+            )}
           </div>
         )}
       </div>

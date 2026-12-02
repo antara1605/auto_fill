@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Info, X } from "lucide-react";
 import {
   createSession,
@@ -42,12 +42,17 @@ export function App() {
   const [progressEv, setProgressEv] = useState<ProgressEvent | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const initOnceRef = useRef(false);
 
-  const initSession = useCallback(async () => {
+  const initSession = useCallback(async (showToast = false) => {
+    setSessionId("");
     setErrorMsg(null);
     setToastMsg(null);
+    setBusyFlag("new_session");
+    setProgressEv(null);
     setSources([]);
     setProfiles([]);
+    setSelectedProfileId("");
     setFormInfo(null);
     setMappings([]);
     setFillResult(null);
@@ -56,21 +61,28 @@ export function App() {
     try {
       const sid = await createSession();
       setSessionId(sid);
+      if (showToast) {
+        setToastMsg(`Started new session (${sid}).`);
+      }
     } catch (err) {
       setErrorMsg(
         err instanceof Error
           ? `Could not connect to backend: ${err.message}`
           : "Could not connect to backend API."
       );
+    } finally {
+      setBusyFlag(null);
     }
   }, []);
 
   useEffect(() => {
+    if (initOnceRef.current) return;
+    initOnceRef.current = true;
     void initSession();
   }, [initSession]);
 
   useEffect(() => {
-    if (!sessionId || !busyFlag) return;
+    if (!sessionId || !busyFlag || busyFlag === "new_session") return;
     return subscribeEvents(sessionId, (ev) => {
       if (ev.stage !== "connected") setProgressEv(ev);
     });
@@ -104,6 +116,12 @@ export function App() {
     try {
       const updated = await uploadSources(activeSid, files);
       setSources(updated);
+      const failed = updated.filter((s) => s.status === "error");
+      if (failed.length > 0) {
+        setErrorMsg(
+          failed.map((f) => `${f.filename}: ${f.error || "Failed to read file"}`).join(" | ")
+        );
+      }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Source upload failed.");
       setSources((prev) => prev.filter((s) => s.status !== "reading"));
@@ -223,13 +241,14 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <StepperHeader
+        sessionId={sessionId}
         currentStep={step}
         maxReachedStep={maxStep}
         onSelectStep={(s) => setStep(s)}
-        onResetSession={() => void initSession()}
+        onResetSession={() => void initSession(true)}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-6">
+      <main key={sessionId || "pending"} className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 space-y-6">
         {progressEv && busyFlag && (
           <div className="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3 text-sm text-indigo-800 flex items-center justify-between">
             <span>{progressEv.message}</span>

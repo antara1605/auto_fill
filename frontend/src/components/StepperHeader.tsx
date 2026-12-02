@@ -9,6 +9,7 @@ const STEPS = [
 ] as const;
 
 interface Props {
+  sessionId: string;
   currentStep: number;
   maxReachedStep: number;
   onSelectStep: (step: number) => void;
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export const StepperHeader: React.FC<Props> = ({
+  sessionId,
   currentStep,
   maxReachedStep,
   onSelectStep,
@@ -40,13 +42,20 @@ export const StepperHeader: React.FC<Props> = ({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onResetSession}
-            className="text-xs font-medium text-slate-600 hover:text-indigo-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-indigo-200 transition"
-          >
-            New session
-          </button>
+          <div className="flex items-center gap-3">
+            {sessionId && (
+              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+                #{sessionId}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onResetSession}
+              className="text-xs font-medium text-slate-600 hover:text-indigo-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-indigo-200 transition"
+            >
+              New session
+            </button>
+          </div>
         </div>
 
         <nav aria-label="Workflow steps" className="relative">

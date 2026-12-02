@@ -9,17 +9,32 @@ import type {
 } from "./types";
 
 async function parseError(res: Response): Promise<string> {
-  try {
-    const data = await res.json();
-    if (typeof data?.detail === "string") return data.detail;
-  } catch {
-    // ignore json parse failure
+  const raw = await res.text().catch(() => "");
+  if (raw) {
+    try {
+      const data = JSON.parse(raw) as { detail?: unknown; error?: unknown };
+      if (typeof data?.detail === "string") return data.detail;
+      if (typeof data?.error === "string") return data.error;
+    } catch {
+      return `Request failed (${res.status}): ${raw.slice(0, 180)}`;
+    }
   }
   return `Request failed (${res.status})`;
 }
 
+async function safeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(input, init);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Network error";
+    throw new Error(
+      `Cannot connect to backend server (${msg}). Make sure AutoFill backend is running on port 8000.`
+    );
+  }
+}
+
 export async function createSession(): Promise<string> {
-  const res = await fetch("/api/sessions", { method: "POST" });
+  const res = await safeFetch("/api/sessions", { method: "POST" });
   if (!res.ok) throw new Error(await parseError(res));
   const data = (await res.json()) as { session_id: string };
   return data.session_id;
@@ -31,7 +46,7 @@ export async function uploadSources(
 ): Promise<SourceItemSummary[]> {
   const fd = new FormData();
   for (const file of files) fd.append("files", file);
-  const res = await fetch(`/api/sessions/${sessionId}/sources`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/sources`, {
     method: "POST",
     body: fd,
   });
@@ -41,7 +56,7 @@ export async function uploadSources(
 }
 
 export async function extractFacts(sessionId: string): Promise<Profile[]> {
-  const res = await fetch(`/api/sessions/${sessionId}/extract`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/extract`, {
     method: "POST",
   });
   if (!res.ok) throw new Error(await parseError(res));
@@ -55,7 +70,7 @@ export async function patchFact(
   value: string,
   resolveConflict = true
 ): Promise<Profile[]> {
-  const res = await fetch(`/api/sessions/${sessionId}/profile/facts/${factId}`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/profile/facts/${factId}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ value, resolve_conflict: resolveConflict }),
@@ -71,7 +86,7 @@ export async function uploadForm(
 ): Promise<FormFieldsResponse> {
   const fd = new FormData();
   fd.append("file", file);
-  const res = await fetch(`/api/sessions/${sessionId}/form`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/form`, {
     method: "POST",
     body: fd,
   });
@@ -84,7 +99,7 @@ export async function patchFormField(
   fieldId: string,
   patch: Partial<Pick<FormField, "label" | "kind" | "semantic_type" | "skip" | "skip_reason">>
 ): Promise<FormFieldsResponse> {
-  const res = await fetch(`/api/sessions/${sessionId}/form/fields/${fieldId}`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/form/fields/${fieldId}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(patch),
@@ -97,7 +112,7 @@ export async function mapAndFill(
   sessionId: string,
   profileId?: string
 ): Promise<{ mapping: MappingsResponse; fill: FillResponse }> {
-  const mapRes = await fetch(`/api/sessions/${sessionId}/map`, {
+  const mapRes = await safeFetch(`/api/sessions/${sessionId}/map`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(profileId ? { profile_id: profileId } : {}),
@@ -105,7 +120,7 @@ export async function mapAndFill(
   if (!mapRes.ok) throw new Error(await parseError(mapRes));
   const mapping = (await mapRes.json()) as MappingsResponse;
 
-  const fillRes = await fetch(`/api/sessions/${sessionId}/fill`, {
+  const fillRes = await safeFetch(`/api/sessions/${sessionId}/fill`, {
     method: "POST",
   });
   if (!fillRes.ok) throw new Error(await parseError(fillRes));
@@ -118,7 +133,7 @@ export async function patchMapping(
   fieldId: string,
   patch: { value?: string | null; source_fact_id?: string | null; semantic_type?: string | null }
 ): Promise<{ mapping: MappingsResponse; fill: FillResponse }> {
-  const res = await fetch(`/api/sessions/${sessionId}/mappings/${fieldId}`, {
+  const res = await safeFetch(`/api/sessions/${sessionId}/mappings/${fieldId}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(patch),
@@ -126,7 +141,7 @@ export async function patchMapping(
   if (!res.ok) throw new Error(await parseError(res));
   const mapping = (await res.json()) as MappingsResponse;
 
-  const fillRes = await fetch(`/api/sessions/${sessionId}/fill`, {
+  const fillRes = await safeFetch(`/api/sessions/${sessionId}/fill`, {
     method: "POST",
   });
   if (!fillRes.ok) throw new Error(await parseError(fillRes));

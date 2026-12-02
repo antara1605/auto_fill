@@ -26,6 +26,7 @@ export const Step2ReviewData: React.FC<Props> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftVal, setDraftVal] = useState("");
   const [selectedFact, setSelectedFact] = useState<Fact | null>(null);
+  const [cropError, setCropError] = useState(false);
 
   if (!activeProfile) {
     return (
@@ -105,7 +106,10 @@ export const Step2ReviewData: React.FC<Props> = ({
                   return (
                     <React.Fragment key={fact.id}>
                       <tr
-                        onClick={() => setSelectedFact(fact)}
+                        onClick={() => {
+                          setCropError(false);
+                          setSelectedFact(fact);
+                        }}
                         className={`cursor-pointer transition ${
                           conflict
                             ? "bg-amber-50/70 hover:bg-amber-50"
@@ -250,17 +254,26 @@ export const Step2ReviewData: React.FC<Props> = ({
                   Snippet: &ldquo;{selectedFact.source.snippet}&rdquo;
                 </div>
               </div>
-              {selectedFact.source.page && !selectedFact.source.cell && (
-                <img
-                  src={sourceCropUrl(
-                    sessionId,
-                    selectedFact.source.file,
-                    selectedFact.source.page,
-                    selectedFact.source.bbox
-                  )}
-                  alt={`Source crop for ${selectedFact.label_in_doc}`}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 object-contain max-h-72"
-                />
+              {selectedFact.source.page &&
+                !selectedFact.source.cell &&
+                /\.(pdf|png|jpe?g|bmp|tiff?|webp)$/i.test(selectedFact.source.file) &&
+                !cropError && (
+                  <img
+                    src={sourceCropUrl(
+                      sessionId,
+                      selectedFact.source.file,
+                      selectedFact.source.page,
+                      selectedFact.source.bbox
+                    )}
+                    alt={`Source crop for ${selectedFact.label_in_doc}`}
+                    onError={() => setCropError(true)}
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 object-contain max-h-72"
+                  />
+                )}
+              {cropError && (
+                <p className="text-xs text-slate-500">
+                  Visual source crop unavailable for this fact.
+                </p>
               )}
             </div>
           )}

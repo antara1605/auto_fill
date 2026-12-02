@@ -400,8 +400,8 @@ def read_pdf(
         raise ValueError(f"Unsupported file extension for pdf_ocr: {ext}")
 
     pages: list[PageContent] = []
-    zoom = dpi / 72.0
-    matrix = fitz.Matrix(zoom, zoom)
+    ocr_matrix = fitz.Matrix(dpi / 72.0, dpi / 72.0)
+    preview_matrix = fitz.Matrix(150.0 / 72.0, 150.0 / 72.0)
 
     if render_dir is not None:
         render_dir.mkdir(parents=True, exist_ok=True)
@@ -410,18 +410,23 @@ def read_pdf(
         if doc.is_encrypted or doc.needs_pass:
             raise ValueError("PDF is password-protected; please unlock it before uploading.")
         for page_no, page in enumerate(doc, start=1):
-            pix = page.get_pixmap(matrix=matrix, alpha=False)
-            image_path_str: str | None = None
-            if render_dir is not None:
-                img_file = render_dir / f"{path.stem}_page_{page_no}.png"
-                pix.save(str(img_file))
-                image_path_str = str(img_file)
-
             raw_text = page.get_text("text").strip()
             non_ws_len = len(re.sub(r"\s+", "", raw_text))
+            image_path_str: str | None = None
+
             if non_ws_len > 50:
+                if render_dir is not None:
+                    pix = page.get_pixmap(matrix=preview_matrix, alpha=False)
+                    img_file = render_dir / f"{path.stem}_page_{page_no}.png"
+                    pix.save(str(img_file))
+                    image_path_str = str(img_file)
                 lines, tables = _extract_native_lines_and_tables(page)
             else:
+                pix = page.get_pixmap(matrix=ocr_matrix, alpha=False)
+                if render_dir is not None:
+                    img_file = render_dir / f"{path.stem}_page_{page_no}.png"
+                    pix.save(str(img_file))
+                    image_path_str = str(img_file)
                 rgb = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
                 scale_x = page.rect.width / float(pix.width)
                 scale_y = page.rect.height / float(pix.height)

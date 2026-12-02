@@ -875,10 +875,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail="Source visual preview not available.")
 
         if None not in (x0, y0, x1, y1):
-            bx0 = max(0, int(round(float(x0) * scale_x)))
-            by0 = max(0, int(round(float(y0) * scale_y)))
-            bx1 = min(img.width, int(round(float(x1) * scale_x)))
-            by1 = min(img.height, int(round(float(y1) * scale_y)))
+            rx0 = max(0, int(round(float(x0) * scale_x)))
+            ry0 = max(0, int(round(float(y0) * scale_y)))
+            rx1 = min(img.width, int(round(float(x1) * scale_x)))
+            ry1 = min(img.height, int(round(float(y1) * scale_y)))
+            bx0, bx1 = min(rx0, rx1), max(rx0, rx1)
+            by0, by1 = min(ry0, ry1), max(ry0, ry1)
+            if bx1 == bx0:
+                bx1 = min(img.width, bx0 + 2)
+            if by1 == by0:
+                by1 = min(img.height, by0 + 2)
             draw = ImageDraw.Draw(img)
             draw.rectangle([bx0, by0, bx1, by1], outline=(37, 99, 235), width=4)
             pad = 60
